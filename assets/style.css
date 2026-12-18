@@ -1,0 +1,153 @@
+/* ASUS Zenbook DUO — Andrew 版型 × Moher Gray 配色 */
+
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Pinyon Script"; src: url(fonts/pinyon-script.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --mist: #e3e5e4;        /* 霧灰底（取代 Andrew 米色） */
+  --mist-2: #d6d9d8;
+  --stone: #9aa29f;       /* Moher 崖灰 */
+  --ink: #1b2124;         /* 深石板（取代 Andrew 深藍） */
+  --ink-2: #4a5357;
+  --muted: #7b8487;
+  --line: rgba(27, 33, 36, .16);
+  --serif: "Instrument Serif", Georgia, serif;
+  --script: "Pinyon Script", "Apple Chancery", cursive;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--mist); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--mist); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.h-serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+.h-script { font-family: var(--script); font-weight: 400; letter-spacing: 0; line-height: 1.2; }
+.eyebrow { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+/* 進場 */
+
+/* ============ ① HERO ============ */
+.hero { position: relative; height: 700vh; background: var(--mist); }
+.hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: var(--ink); }
+
+.hero-frame {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: hidden; background: #e6e6e6; will-change: opacity;
+}
+.hero-img { position: absolute; bottom: 0; left: 0; max-width: none; height: auto; transform-origin: 50% 70%; will-change: transform, width; }
+
+.hero-title { position: absolute; left: 0; right: 0; top: 11vh; text-align: center; transform-origin: 50% 0; z-index: 3; will-change: opacity, transform; }
+.hero-title .h-serif { font-size: clamp(36px, 4.6vw, 74px); }
+.hero-title .h-script { font-size: clamp(40px, 5.2vw, 84px); margin-top: -.12em; color: var(--ink-2); }
+
+.hero-badges { position: absolute; left: 0; right: 0; bottom: 6vh; display: flex; justify-content: center; align-items: center; gap: 28px; z-index: 3; }
+.hero-badges img { height: 56px; width: auto; }
+.hero-badges img:nth-child(2) { height: 34px; }
+.hero-badges img:nth-child(3) { height: 52px; }
+
+.hero-product { position: absolute; left: 0; top: 0; max-width: none; height: auto; z-index: 2; pointer-events: none; will-change: transform, width; }
+
+.hero-para { position: absolute; left: 50%; top: 66vh; width: min(1040px, 88vw); transform: translateX(-50%); z-index: 5; text-align: center;
+  font-family: var(--serif); font-size: clamp(20px, 1.75vw, 27px); line-height: 1.3; letter-spacing: -.01em; pointer-events: none; opacity: 0; }
+.hero-para .w { opacity: .16; transition: opacity .25s linear; }
+.hero-para .w.on { opacity: 1; }
+
+/* 環繞縮圖（Andrew Redeem 圓環）＋官網 6 支短影片 */
+.orbit { position: absolute; inset: 0; pointer-events: none; }
+.orb { position: absolute; left: 0; top: 0; width: var(--tw, 110px); transform-origin: 50% 50%; touch-action: pan-y; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; opacity: 0; background: #2a2f32; cursor: pointer;
+  box-shadow: 0 18px 40px rgba(27, 33, 36, .2); will-change: transform, opacity; pointer-events: auto; transition: box-shadow .3s; }
+.orb video { width: 100%; height: 100%; object-fit: cover; }
+.orb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
+  background: rgba(255, 255, 255, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231b2124'/%3E%3C/svg%3E") 55% 50% / 18px no-repeat;
+  opacity: 0; transform: scale(.8); transition: opacity .35s, transform .35s var(--ease); }
+.orb.is-front::after { opacity: 1; transform: none; }
+.orb:hover { box-shadow: 0 0 0 2px var(--ink), 0 18px 40px rgba(27, 33, 36, .24); }
+.orb:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.orbit-caption { position: absolute; left: 50%; bottom: 6vh; width: min(640px, 88vw); transform: translateX(-50%); text-align: center; z-index: 6; opacity: 0; pointer-events: none; }
+.orb-caps { display: grid; }
+.orb-cap { grid-area: 1 / 1; font-size: clamp(32px, 3vw, 48px); opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.orb-cap.is-active { opacity: 1; transform: none; }
+
+/* 點開完整短影片 */
+.story-box { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(20, 24, 27, .86); backdrop-filter: blur(10px); }
+.story-box[hidden] { display: none; }
+.story-video { height: min(86vh, 900px); width: auto; aspect-ratio: 9 / 16; max-width: 92vw; border-radius: 18px; background: #000; }
+.story-close { position: absolute; top: 22px; right: 28px; width: 44px; height: 44px; border-radius: 50%; color: #fff; font-size: 28px; line-height: 1; background: rgba(255, 255, 255, .12); }
+.story-close:hover { background: rgba(255, 255, 255, .24); }
+
+/* ============ ② FLOW（Concierge 版型） ============ */
+.flow { position: relative; height: 300vh; background: var(--mist); }
+.flow-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 30fr 70fr; overflow: hidden; }
+
+.flow-text { position: relative; display: flex; flex-direction: column; padding: 13vh 4.2vw 7vh 4.2vw; min-height: 0; }
+.flow-items { position: relative; flex: 1; min-height: 0; }
+.flow-item { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease); pointer-events: none; }
+.flow-item.is-active { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
+.flow-title { margin-top: 18px; max-width: 600px; font-size: clamp(30px, 2.8vw, 48px); line-height: 1.04; }
+.flow-title .h-script { font-size: 1.3em; line-height: .8; }
+.flow-lead { margin-top: 26px; max-width: 520px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.flow-stats { display: flex; gap: 56px; margin-top: auto; }
+.flow-stats dt { font-size: clamp(48px, 4.6vw, 76px); line-height: 1; }
+.flow-stats dd { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+
+.flow-bars { display: flex; gap: 10px; margin-top: 26px; }
+.flow-bars button { flex: 0 0 64px; height: 20px; display: flex; align-items: center; }
+.flow-bars i { display: block; width: 100%; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+.flow-bars i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--fill, 0)); transform-origin: left; }
+.flow-bars button:hover i { background: rgba(27, 33, 36, .32); }
+
+.flow-media { position: relative; overflow: hidden; }
+/* Andrew Concierge：右邊滿版影片，右欄比左欄寬 */
+.flow-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #dbdbdb;
+  opacity: 0; transform: scale(1.05); transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
+.flow-media video.is-active { opacity: 1; transform: none; }
+.flow-media video.b { object-position: 54% 50%; } /* 兩台筆電略偏右，置中對齊兩台 */
+
+/* ============ ③ VISION & SOUND（Get started with Andrew 版型） ============ */
+.immersive { position: relative; height: 320vh; background: var(--mist); }
+.imm-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* 照片：一開始滿版，往下捲用 clip-path 縮成中間的圓角卡片 */
+.imm-card { position: absolute; inset: 0; overflow: hidden; background: #211a18; will-change: clip-path; }
+.imm-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; will-change: transform; }
+.imm-head { position: absolute; left: 4.2vw; top: 13vh; z-index: 2; will-change: transform, opacity; opacity: 0; }
+.imm-title { margin-top: 14px; font-size: clamp(44px, 4.6vw, 76px); line-height: .98; }
+.imm-title .h-script { display: block; font-size: 1.18em; line-height: 1.05; }
+.imm-title .h-serif { display: block; max-width: 6.5em; }
+.imm-side { position: absolute; right: 4.2vw; top: 50%; width: min(330px, 26vw); translate: 0 -50%; z-index: 2; opacity: 0; will-change: transform, opacity; }
+.imm-lead { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.imm-btn { display: inline-block; margin-top: 26px; padding: 13px 22px; border-radius: 999px; background: var(--ink); color: var(--mist); font-size: 13px; letter-spacing: .02em; line-height: 1.35; transition: background .3s, transform .3s var(--ease); }
+.imm-btn:hover { background: #000; transform: translateY(-2px); }
+.imm-btn:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .flow-pin { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .flow-media { order: -1; height: 36vh; }
+  .flow-text { padding: 4vh 6vw 4vh; }
+  .flow { height: 260vh; }
+  .flow-title { margin-top: 10px; font-size: 30px; }
+  .flow-stats { gap: 36px; }
+  .flow-stats dt { font-size: 44px; }
+  .flow-lead { margin-top: 14px; font-size: 14px; }
+  .imm-head { left: 6vw; top: 9vh; }
+  .imm-title { font-size: 34px; }
+  .imm-title .h-serif { max-width: none; }
+  .imm-side { left: 6vw; right: 6vw; top: auto; bottom: 4vh; width: auto; translate: none; }
+  .imm-lead { font-size: 13px; line-height: 1.5; }
+  .imm-btn { margin-top: 14px; padding: 11px 18px; font-size: 12px; }
+  .hero-badges { gap: 16px; }
+  .hero-badges img { height: 40px; }
+  .hero-badges img:nth-child(2) { height: 24px; }
+  .hero-badges img:nth-child(3) { height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
